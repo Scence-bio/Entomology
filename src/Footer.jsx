@@ -30,12 +30,12 @@ const INSTITUTION = [
 ];
 
 const APP_LINKS = [
-  { href: "#/", ku: "سەرەکی", ar: "الرئيسية", en: "Home" },
-  { href: "#/#path", ku: "نەخشەی فێرکاری", ar: "مسار التعلم", en: "Learning path" },
-  { href: "#/ledger", ku: "تۆماری فەونای کوردستان", ar: "سجل فونة كردستان", en: "Kurdistan faunal ledger" },
-  { href: "#/#chapters", ku: "بەشەکان", ar: "الفصول", en: "Chapters" },
-  { href: "#/ch14", ku: "کلیلی ناسینەوە", ar: "مفتاح التعريف", en: "Identification key" },
-  { href: "#/ch4", ku: "کویز و بڕوانامە", ar: "الاختبار والشهادة", en: "Quiz & certificate" },
+  { href: "/", ku: "سەرەکی", ar: "الرئيسية", en: "Home" },
+  { href: "/#path", ku: "نەخشەی فێرکاری", ar: "مسار التعلم", en: "Learning path" },
+  { href: "/ledger", ku: "تۆماری فەونای کوردستان", ar: "سجل فونة كردستان", en: "Kurdistan faunal ledger" },
+  { href: "/#chapters", ku: "بەشەکان", ar: "الفصول", en: "Chapters" },
+  { href: "/ch14", ku: "کلیلی ناسینەوە", ar: "مفتاح التعريف", en: "Identification key" },
+  { href: "/ch4", ku: "کویز و بڕوانامە", ar: "الاختبار والشهادة", en: "Quiz & certificate" },
 ];
 
 const RESOURCES = [

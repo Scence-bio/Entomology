@@ -3,6 +3,9 @@ import { StrictMode } from "react";
 import "./App.css";
 import App from "./App";
 import { registerSW } from "virtual:pwa-register";
+import { correctAddress } from "./router";
+
+correctAddress();
 
 registerSW({
   immediate: true,

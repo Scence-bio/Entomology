@@ -1,10 +1,12 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { pages } from "./vite.pages.js";
 
 export default defineConfig({
   plugins: [
     react({ include: /\.[jt]sx?$/ }),
+    pages(),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: [
@@ -35,13 +37,13 @@ export default defineConfig({
           {
             name: "Identification key",
             short_name: "Key",
-            url: "/#/ch14",
+            url: "/ch14",
             icons: [{ src: "icons/icon-192.png", sizes: "192x192" }],
           },
           {
             name: "Chapters",
             short_name: "Chapters",
-            url: "/#/#chapters",
+            url: "/#chapters",
             icons: [{ src: "icons/icon-192.png", sizes: "192x192" }],
           },
         ],
@@ -75,7 +77,11 @@ export default defineConfig({
       workbox: {
         mode: "production",
         navigateFallback: "/index.html",
+        // Files such as sitemap.xml are no pages of the atlas.
+        navigateFallbackDenylist: [/\.\w+$/],
         globPatterns: ["**/*.{js,css,html,ico,svg,png,jpg,jpeg,webp,woff2}"],
+        // Previews of shared links are not needed offline.
+        globIgnores: ["og/**"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {

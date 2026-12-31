@@ -548,7 +548,7 @@ export default function Chapter2({ lang }) {
           : lang === "ar"
           ? "للعمق الإقليمي: "
           : "For regional depth: "}
-        <a href="#/ledger" style={{ color: "var(--accent)", fontWeight: 600 }}>
+        <a href="/ledger" style={{ color: "var(--accent)", fontWeight: 600 }}>
           {lang === "ku"
             ? "تۆماری فەونای مێرووی کوردستان"
             : lang === "ar"

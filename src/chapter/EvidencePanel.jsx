@@ -246,7 +246,7 @@ export default function EvidencePanel({ lang }) {
           ar: "للخلاصة الرسمية ثلاثية اللغة والمعجم والاستشهاد انتقل إلى ",
           en: "For the formal trilingual digest, lexicon and citation apparatus see the ",
         })}
-        <a href="#/ledger" style={{ color: "var(--accent)", fontWeight: 600 }}>
+        <a href="/ledger" style={{ color: "var(--accent)", fontWeight: 600 }}>
           {t(lang, {
             ku: "تۆماری فەونای کوردستان",
             ar: "سجل فونة كردستان",

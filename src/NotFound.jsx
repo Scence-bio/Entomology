@@ -16,10 +16,10 @@ export default function NotFoundPage({ lang }) {
             : "That chapter or page is not in the atlas. Return home or choose a chapter."}
         </p>
         <div className="ento-pick-row">
-          <a className="ento-nav-btn ento-nav-btn-accent" href="#/">
+          <a className="ento-nav-btn ento-nav-btn-accent" href="/">
             {lang === "ku" ? "سەرەکی" : lang === "ar" ? "الرئيسية" : "Home"}
           </a>
-          <a className="ento-nav-btn" href="#/ch14">
+          <a className="ento-nav-btn" href="/ch14">
             {lang === "ku" ? "کلیلی ناسینەوە" : lang === "ar" ? "مفتاح التعريف" : "Identification key"}
           </a>
         </div>

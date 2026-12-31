@@ -346,7 +346,7 @@ export const LEARNING_PATH = [
       en: "Formal ledger of regional research and GBIF",
     },
     chapters: [],
-    href: "#/ledger",
+    href: "/ledger",
     hrefLabel: {
       ku: "کردنەوەی تۆمار",
       ar: "فتح السجل",

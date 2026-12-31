@@ -4,7 +4,7 @@ export const ORDERS = {
   lepidoptera: {
     id: "lepidoptera",
     latin: "Lepidoptera",
-    href: "#/ch5",
+    href: "/ch5",
     image: "/images/plates/ch5-machaon.jpg",
     name: { ku: "پەپوولە / پەپوولەی شەو", ar: "فراشة / عثة", en: "Butterfly or moth" },
     tip: {
@@ -17,7 +17,7 @@ export const ORDERS = {
   hymenoptera: {
     id: "hymenoptera",
     latin: "Hymenoptera",
-    href: "#/ch6",
+    href: "/ch6",
     image: "/images/plates/ch6-bee.jpg",
     name: { ku: "مێروولە، هەنگ یان زەنبوور", ar: "نمل أو نحل أو زنابير", en: "Ant, bee or wasp" },
     tip: {
@@ -30,7 +30,7 @@ export const ORDERS = {
   coleoptera: {
     id: "coleoptera",
     latin: "Coleoptera",
-    href: "#/ch7",
+    href: "/ch7",
     image: "/images/plates/ch7-ladybird.jpg",
     name: { ku: "قوڕقوڕە", ar: "خنفساء", en: "Beetle" },
     tip: {
@@ -43,7 +43,7 @@ export const ORDERS = {
   diptera: {
     id: "diptera",
     latin: "Diptera",
-    href: "#/ch8",
+    href: "/ch8",
     image: "/images/plates/ch8-mosquito.jpg",
     name: { ku: "مێش یان مێشوولە", ar: "ذبابة أو بعوضة", en: "Fly or mosquito" },
     tip: {
@@ -56,7 +56,7 @@ export const ORDERS = {
   hemiptera: {
     id: "hemiptera",
     latin: "Hemiptera",
-    href: "#/ch10",
+    href: "/ch10",
     image: "/images/plates/ch10-bug.jpg",
     name: { ku: "شەتەک یان سنە", ar: "من أو بق", en: "Aphid or true bug" },
     tip: {
@@ -69,7 +69,7 @@ export const ORDERS = {
   orthoptera: {
     id: "orthoptera",
     latin: "Orthoptera",
-    href: "#/ch11",
+    href: "/ch11",
     image: "/images/plates/ch11-dragon.jpg",
     name: { ku: "جڕوشک یان سیسرک", ar: "جندب أو صرصار الليل", en: "Grasshopper or cricket" },
     tip: {
@@ -82,7 +82,7 @@ export const ORDERS = {
   odonata: {
     id: "odonata",
     latin: "Odonata",
-    href: "#/ch11",
+    href: "/ch11",
     image: "/images/plates/ch3-dragonfly.jpg",
     name: { ku: "مێرووی ئاو", ar: "رعاش", en: "Dragonfly or damselfly" },
     tip: {
@@ -95,7 +95,7 @@ export const ORDERS = {
   neuroptera: {
     id: "neuroptera",
     latin: "Neuroptera",
-    href: "#/ch13",
+    href: "/ch13",
     image: "/images/plates/ch13-lacewing.jpg",
     name: { ku: "تۆڕباڵ", ar: "أسد المن", en: "Lacewing or antlion" },
     tip: {

@@ -40,35 +40,35 @@ function isChapterBrowse(page) {
 export const NAV_ITEMS = [
   {
     id: "home",
-    href: "#/",
+    href: "/",
     mark: "beetle",
     match: (page) => page === "home",
     label: { ku: "سەرەکی", ar: "الرئيسية", en: "Home" },
   },
   {
     id: "chapters",
-    href: "#/#chapters",
+    href: "/#chapters",
     mark: "book",
     match: isChapterBrowse,
     label: { ku: "بەشەکان", ar: "فصول", en: "Chapters" },
   },
   {
     id: "ledger",
-    href: "#/ledger",
+    href: "/ledger",
     mark: "pin",
     match: (page) => page === "ledger",
     label: { ku: "فەونا", ar: "فونة", en: "Fauna" },
   },
   {
     id: "key",
-    href: "#/ch14",
+    href: "/ch14",
     mark: "key",
     match: (page) => page === "ch14",
     label: { ku: "کلیل", ar: "مفتاح", en: "Key" },
   },
   {
     id: "quiz",
-    href: "#/ch4",
+    href: "/ch4",
     mark: "check",
     match: (page) => page === "ch4",
     label: { ku: "کویز", ar: "اختبار", en: "Quiz" },
@@ -114,13 +114,13 @@ export function AppHeader({ lang, setLang, page, isDark, onThemeCycle }) {
           {page !== "home" ? (
             <a
               className="ento-appbar-back"
-              href="#/"
+              href="/"
               aria-label={t(lang, { ku: "گەڕانەوە", ar: "رجوع", en: "Back" })}
             >
               <span className="ento-appbar-chevron" aria-hidden="true" />
             </a>
           ) : (
-            <a className="ento-appbar-mark" href="#/" aria-label="Entomo">
+            <a className="ento-appbar-mark" href="/" aria-label="Entomo">
               <Mark name="beetle" />
             </a>
           )}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, lazy, Suspense, startTransition } from "react";
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
 import "./museum.css";
 import { CHAPTERS, LEARNING_PATH, searchChapters } from "./catalog";
 import { ChapterNav } from "./ChapterNav";
@@ -7,6 +7,7 @@ import { IdKey } from "./idKey/IdKey";
 import { AppHeader, AppDock } from "./AppHeader";
 import { AppFooter } from "./Footer";
 import { InstallPrompt } from "./InstallPrompt";
+import { useHead, usePage } from "./router";
 
 const later = (name) => lazy(() => import("./LaterChapters").then((m) => ({ default: m[name] })));
 const KurdistanLedger = lazy(() => import("./KurdistanLedger"));
@@ -56,16 +57,6 @@ function useTheme() {
     setMode(next);
   };
   return { mode, isDark, cycle };
-}
-
-function navigateWithTransition(update) {
-  if (typeof document !== "undefined" && typeof document.startViewTransition === "function") {
-    document.startViewTransition(() => {
-      startTransition(update);
-    });
-    return;
-  }
-  startTransition(update);
 }
 
 function Hero({ lang }) {
@@ -140,7 +131,7 @@ function Hero({ lang }) {
           {heroDesc[lang]}
         </p>
         <div className="ento-hero-ctas">
-          <a className="ento-hero-cta" href="#/ledger">
+          <a className="ento-hero-cta" href="/ledger">
             {lang === "ku" ? "تۆماری فەونای کوردستان" : lang === "ar" ? "سجل فونة كردستان" : "Kurdistan faunal ledger"}
           </a>
           <a className="ento-hero-cta ento-hero-cta-ghost" href="#id-key">
@@ -175,7 +166,7 @@ function HomeScreen({ lang }) {
             : "This atlas is a formal trilingual teaching resource: every passage is authored in Kurdish, Arabic and English at equal depth; Latin binomials are retained; and the Kurdistan faunal ledger binds regional university research to GBIF."}
         </p>
         <div className="ento-prospectus-actions">
-          <a className="ento-hero-cta" href="#/ledger">
+          <a className="ento-hero-cta" href="/ledger">
             {lang === "ku" ? "بڕۆ بۆ تۆماری فەونا" : lang === "ar" ? "إلى سجل الفونة" : "Open the faunal ledger"}
           </a>
           <a className="ento-hero-cta ento-hero-cta-ghost" href="#path">
@@ -209,7 +200,7 @@ function HomeScreen({ lang }) {
                 {step.chapters.map((id) => {
                   const ch = CHAPTERS.find((c) => c.id === id);
                   return ch ? (
-                    <a key={id} href={`#/${id}`}>{ch.num.en.replace("Chapter ", "Ch ")}</a>
+                    <a key={id} href={`/${id}`}>{ch.num.en.replace("Chapter ", "Ch ")}</a>
                   ) : null;
                 })}
               </div>
@@ -242,7 +233,7 @@ function HomeScreen({ lang }) {
       ) : (
         <div className="ento-chapters-grid">
           {results.map((ch) => (
-            <a key={ch.id} className="ento-chapter-card" href={`#/${ch.id}`}>
+            <a key={ch.id} className="ento-chapter-card" href={`/${ch.id}`}>
               <div className="ento-plate-photo">
                 <img
                   src={ch.image}
@@ -269,16 +260,6 @@ function HomeScreen({ lang }) {
   );
 }
 
-function pageFromHash() {
-  const hash = window.location.hash;
-  if (!hash.startsWith("#/")) return null;
-  const id = decodeURIComponent(hash.slice(2).split(/[/?#]/)[0]);
-  if (!id || id === "home") return "home";
-  if (id === "ledger") return "ledger";
-  if (CHAPTER_PAGES[id]) return id;
-  return "notfound";
-}
-
 function savedLang() {
   try {
     const value = localStorage.getItem("lang");
@@ -291,8 +272,8 @@ function savedLang() {
 export default function EntomologyPage() {
   const { isDark, cycle } = useTheme();
   const [lang, setLangState] = useState(savedLang);
-  const [page, setPage] = useState(() => pageFromHash() || "home");
-  const skipFirstScroll = useRef(true);
+  const page = usePage();
+  useHead(page, lang);
 
   const setLang = useCallback((value) => {
     setLangState(value);
@@ -304,59 +285,6 @@ export default function EntomologyPage() {
     document.documentElement.lang = lang === "ku" ? "ckb" : lang;
     document.documentElement.dataset.app = "entomo";
   }, [lang]);
-
-  useEffect(() => {
-    const onClick = (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = e.target.closest && e.target.closest('a[href^="#"]');
-      if (!link) return;
-      const href = link.getAttribute("href");
-      if (href.startsWith("#/")) {
-        const rest = href.slice(2);
-        if (rest.startsWith("#")) {
-          e.preventDefault();
-          const sectionId = decodeURIComponent(rest.slice(1));
-          const go = () => {
-            const target = document.getElementById(sectionId);
-            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-          };
-          if (page !== "home") {
-            window.location.hash = "#/";
-            setTimeout(go, 120);
-          } else {
-            go();
-          }
-        }
-        return;
-      }
-      const target = document.getElementById(decodeURIComponent(href.slice(1)));
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, [page]);
-
-  useEffect(() => {
-    const sync = () => {
-      const next = pageFromHash();
-      if (!next) return;
-      navigateWithTransition(() => {
-        setPage((prev) => (next === prev ? prev : next));
-      });
-    };
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
-
-  useEffect(() => {
-    if (skipFirstScroll.current) {
-      skipFirstScroll.current = false;
-      return;
-    }
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, [page]);
 
   const ChapterPage = CHAPTER_PAGES[page] || null;
 
@@ -381,7 +309,7 @@ export default function EntomologyPage() {
               <nav className="ento-chapter-nav" dir={lang === "en" ? "ltr" : "rtl"} aria-label={lang === "ku" ? "گەڕانەوە" : lang === "ar" ? "رجوع" : "Back"}>
                 <div className="ento-chapter-nav-top">
                   <ol className="ento-breadcrumb">
-                    <li><a href="#/">{lang === "ku" ? "سەرەکی" : lang === "ar" ? "الرئيسية" : "Home"}</a></li>
+                    <li><a href="/">{lang === "ku" ? "سەرەکی" : lang === "ar" ? "الرئيسية" : "Home"}</a></li>
                     <li aria-current="page">{lang === "ku" ? "فەونای کوردستان" : lang === "ar" ? "سجل الفونة" : "Faunal ledger"}</li>
                   </ol>
                 </div>

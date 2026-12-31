@@ -4,10 +4,9 @@ import { cachedSheetQuestions, loadSheetQuestions } from "./sheet";
 import { buildRound } from "./rounds";
 import { leaderboardEnabled, fetchTop, submitScore } from "./leaderboard";
 import { QuizCertificate } from "./Certificate";
+import { SITE_URL } from "../catalog";
 
 const TIMER_SEC = 30;
-const SITE = "https://entomo.biio.dev/";
-
 const t = (lang, ku, ar, en) => (lang === "ku" ? ku : lang === "ar" ? ar : en);
 
 // Kurdish and Arabic text uses Eastern Arabic digits.
@@ -188,7 +187,7 @@ export function QuizSection({ lang, chapter, id = "quiz" }) {
               :             t(lang, "دووبارە هەوڵ بدە 💪", "حاول مرة أخرى 💪", "Try Again 💪");
 
   const share = async () => {
-    const link = `${SITE}#/${chapter || "ch4"}`;
+    const link = `${SITE_URL}/${chapter || "ch4"}`;
     const text = t(lang,
       `لە کویزی ئەتڵەسی مێرووناسیدا ${digits(lang, score)} لە ${digits(lang, round.length)}م هێنا. تۆش تاقی بکەرەوە:`,
       `حصلت على ${digits(lang, score)} من ${digits(lang, round.length)} في اختبار أطلس علم الحشرات. جرّب أنت أيضاً:`,
