@@ -144,7 +144,7 @@ export function AppFooter({ lang }) {
             </svg>
             <b>Bio<span>Dev</span></b>
           </a>
-          <a href="tel:+9647704692000">0770 469 2000</a>
+          <a href="https://wa.me/9647704692000" target="_blank" rel="noopener">0770 469 2000</a>
         </div>
       </div>
     </footer>
