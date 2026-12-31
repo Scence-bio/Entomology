@@ -320,7 +320,7 @@ export default function KurdistanLedger({ lang }) {
             </p>
             <blockquote className="ento-ledger-cite-block" dir="ltr" lang="en">
               University of Raparin, College of Science, Biology Department.{" "}
-              <em>Atlas of Entomology — Kurdistan Entomofauna Ledger</em>. entomo.online.
+              <em>Atlas of Entomology — Kurdistan Entomofauna Ledger</em>. entomo.biio.dev.
               Retrieved {GBIF_IRAQ.retrieved}.
             </blockquote>
             <ol className="ento-ledger-biblio" dir="ltr">

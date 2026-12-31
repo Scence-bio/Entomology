@@ -26,9 +26,9 @@ export function QuizCertificate({ lang, score, total, pct, scope }) {
         <p className="ento-cert-note">
           {t(
             lang,
-            "ئەمە شەهادەیەکی فێرکاریی ناوخۆییە لە www.entomo.online، نەک بڕوانامەی فەرمیی زانکۆ.",
-            "هذه شهادة تعليمية داخلية من www.entomo.online، وليست شهادة جامعية رسمية.",
-            "A local teaching certificate from www.entomo.online, not an official university diploma."
+            "ئەمە شەهادەیەکی فێرکاریی ناوخۆییە لە entomo.biio.dev، نەک بڕوانامەی فەرمیی زانکۆ.",
+            "هذه شهادة تعليمية داخلية من entomo.biio.dev، وليست شهادة جامعية رسمية.",
+            "A local teaching certificate from entomo.biio.dev, not an official university diploma."
           )}
         </p>
       </div>

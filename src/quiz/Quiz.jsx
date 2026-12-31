@@ -6,7 +6,7 @@ import { leaderboardEnabled, fetchTop, submitScore } from "./leaderboard";
 import { QuizCertificate } from "./Certificate";
 
 const TIMER_SEC = 30;
-const SITE = "https://www.entomo.online/";
+const SITE = "https://entomo.biio.dev/";
 
 const t = (lang, ku, ar, en) => (lang === "ku" ? ku : lang === "ar" ? ar : en);
 

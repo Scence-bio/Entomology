@@ -1,12 +1,12 @@
 # Atlas of Entomology — ئەتڵەسی مێرووناسی
 
-ماڵپەڕەکە لە [www.entomo.online](https://www.entomo.online) بڵاو دەبێتەوە.
+ماڵپەڕەکە لە [entomo.biio.dev](https://entomo.biio.dev) بڵاو دەبێتەوە.
 
 ## دیپلۆی خۆکار
 
 هەر پوشێک بۆ لقێ `master` لە GitHub Actions دا build دەکرێت و دەخرێتە لقێ `gh-pages`. ڕێکخستنەکە لە `.github/workflows/deploy.yml` ـە.
 
-پێویستە لە ڕێکخستنی ڕیپۆکەدا GitHub Pages لەسەر لقێ `gh-pages` بێت. `public/CNAME` ناونیشانی `www.entomo.online` دەپارێزێت.
+پێویستە لە ڕێکخستنی ڕیپۆکەدا GitHub Pages لەسەر لقێ `gh-pages` بێت. `public/CNAME` ناونیشانی `entomo.biio.dev` دەپارێزێت.
 
 ## کارکردن لەسەر کۆمپیوتەر
 
@@ -44,3 +44,7 @@ npm start
 ٣. Project Settings ← API: بەشی Project URL و کلیلی `anon` `public` لە `src/quiz/config.js` دابنێ.
 
 کلیلی `anon` بۆ ئەوەیە لە وێبگەڕدا بێت. نهێنی نییە. هەر کەسێک دەتوانێت نمرەیەک بنێرێت، بۆیە ناوی نەشیاو لە Table Editor بسڕەوە.
+
+## ناونیشانە کۆنەکە
+
+`entomo.online` و `www.entomo.online` لە Cloudflare بە Worker ـی `cloudflare/old-address.js` دەچنە هەمان پەڕە لە ناونیشانە نوێیەکە. Worker ـەکە و دۆمەینەکە دەبێت بمێننەوە، ئەگەرنا بەستەرە کۆنەکان دەشکێن.

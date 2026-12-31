@@ -1,6 +1,6 @@
 /** Shared chapter catalog — home, nav, search, sitemap. */
 
-export const SITE_URL = "https://www.entomo.online";
+export const SITE_URL = "https://entomo.biio.dev";
 
 export const CHAPTERS = [
   {
