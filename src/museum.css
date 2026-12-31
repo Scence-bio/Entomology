@@ -1569,6 +1569,10 @@ html[lang="ckb"] .ento-prospectus-title {
 @media(max-width:480px){
   .ento-footer-copy { font-size:.65rem; }
 }
+.ento-maker { flex-basis:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 18px; }
+.ento-maker a { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:#f3efe4; font-size:.95rem; text-decoration:none; }
+.ento-maker a:hover, .ento-maker b span { color:#e0b56a; }
+.ento-maker-bracket { stroke:#e0b56a; }
 .ento-footer-back {
   display:inline-flex; align-items:center; gap:8px;
   background:var(--amber-bright);
