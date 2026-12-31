@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://entomo.biio.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch1</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch2</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch3</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch5</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch6</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch7</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch8</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch10</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch11</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch13</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch9</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch12</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch14</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://entomo.biio.dev/#/ch4</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://entomo.biio.dev/</loc></url>
+  <url><loc>https://entomo.biio.dev/ch1</loc></url>
+  <url><loc>https://entomo.biio.dev/ch2</loc></url>
+  <url><loc>https://entomo.biio.dev/ch3</loc></url>
+  <url><loc>https://entomo.biio.dev/ch5</loc></url>
+  <url><loc>https://entomo.biio.dev/ch6</loc></url>
+  <url><loc>https://entomo.biio.dev/ch7</loc></url>
+  <url><loc>https://entomo.biio.dev/ch8</loc></url>
+  <url><loc>https://entomo.biio.dev/ch10</loc></url>
+  <url><loc>https://entomo.biio.dev/ch11</loc></url>
+  <url><loc>https://entomo.biio.dev/ch13</loc></url>
+  <url><loc>https://entomo.biio.dev/ch9</loc></url>
+  <url><loc>https://entomo.biio.dev/ch12</loc></url>
+  <url><loc>https://entomo.biio.dev/ch14</loc></url>
+  <url><loc>https://entomo.biio.dev/ch4</loc></url>
+  <url><loc>https://entomo.biio.dev/ledger</loc></url>
 </urlset>
